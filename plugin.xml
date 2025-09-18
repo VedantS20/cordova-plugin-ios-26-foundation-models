@@ -45,7 +45,9 @@
         <framework src="FoundationModels.framework" weak="true" />
 
         <!-- Deployment target and build settings -->
-        <preference name="deployment-target" value="18.0" />
+        <config-file target="build.xcconfig" parent="IPHONEOS_DEPLOYMENT_TARGET">
+            <string>18.0</string>
+        </config-file>
         
         <config-file target="*-Info.plist" parent="NSAppleEventsUsageDescription">
             <string>This app uses Foundation Models for on-device AI text generation and processing.</string>
@@ -59,9 +61,6 @@
         <config-file target="build.xcconfig" parent="ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES">
             <string>YES</string>
         </config-file>
-
-        <!-- Minimum iOS version requirement -->
-        <preference name="MinimumOSVersion" value="18.0" />
     </platform>
 
     <!-- Platform availability -->
