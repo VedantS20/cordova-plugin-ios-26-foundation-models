@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:ios="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-ios-26-foundation-models"
+        version="1.0.0">
+
+    <name>iOS 26 Foundation Models</name>
+    <description>Cordova plugin for iOS 26 Foundation Models framework - on-device large language model capabilities</description>
+    <license>MIT</license>
+    <keywords>cordova,plugin,ios,foundation,models,ai,llm,apple,intelligence,generation,summarization</keywords>
+    <repo>https://github.com/your-org/cordova-plugin-ios-26-foundation-models.git</repo>
+    <issue>https://github.com/your-org/cordova-plugin-ios-26-foundation-models/issues</issue>
+
+    <engines>
+        <engine name="cordova" version=">=10.0.0" />
+        <engine name="cordova-ios" version=">=7.0.0" />
+    </engines>
+
+    <!-- JavaScript interface -->
+    <js-module src="www/FoundationModels.js" name="FoundationModels">
+        <clobbers target="window.FoundationModels" />
+    </js-module>
+
+    <!-- TypeScript definitions -->
+    <asset src="www/FoundationModels.d.ts" target="types/FoundationModels.d.ts" />
+
+    <!-- iOS platform configuration -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="FoundationModelsPlugin">
+                <param name="ios-package" value="FoundationModelsPlugin" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+
+        <!-- Plugin source files -->
+        <source-file src="src/ios/FoundationModelsPlugin.swift" />
+        <source-file src="src/ios/ToolCallManager.swift" />
+        <source-file src="src/ios/GuidedGenerationManager.swift" />
+        <source-file src="src/ios/SessionManager.swift" />
+        <source-file src="src/ios/FoundationModelsErrors.swift" />
+
+        <!-- Framework dependencies -->
+        <framework src="Foundation.framework" />
+        <framework src="FoundationModels.framework" weak="true" />
+
+        <!-- Deployment target and build settings -->
+        <preference name="deployment-target" value="18.0" />
+        
+        <config-file target="*-Info.plist" parent="NSAppleEventsUsageDescription">
+            <string>This app uses Foundation Models for on-device AI text generation and processing.</string>
+        </config-file>
+
+        <!-- Build configuration for Swift -->
+        <config-file target="build.xcconfig" parent="SWIFT_VERSION">
+            <string>5.0</string>
+        </config-file>
+        
+        <config-file target="build.xcconfig" parent="ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES">
+            <string>YES</string>
+        </config-file>
+
+        <!-- Minimum iOS version requirement -->
+        <preference name="MinimumOSVersion" value="18.0" />
+    </platform>
+
+    <!-- Platform availability -->
+    <info>
+        This plugin requires:
+        - iOS 26.0 or later
+        - Apple Intelligence enabled device
+        - Supported hardware (A17 Pro chip or later, M1 chip or later)
+        - Apple Intelligence must be enabled in device settings
+    </info>
+
+</plugin>

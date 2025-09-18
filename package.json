@@ -1,0 +1,67 @@
+{
+  "name": "cordova-plugin-ios-26-foundation-models",
+  "version": "1.0.0",
+  "description": "Cordova plugin for iOS 26 Foundation Models framework - on-device large language model capabilities including text generation, summarization, guided generation, tool calling, and more",
+  "main": "www/FoundationModels.js",
+  "types": "www/FoundationModels.d.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint www/",
+    "build": "echo \"No build process required for Cordova plugin\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/cordova-plugin-ios-26-foundation-models.git"
+  },
+  "keywords": [
+    "cordova",
+    "plugin",
+    "ios",
+    "foundation",
+    "models",
+    "ai",
+    "llm",
+    "apple",
+    "intelligence",
+    "text-generation",
+    "summarization",
+    "guided-generation",
+    "tool-calling",
+    "multi-turn",
+    "on-device",
+    "privacy",
+    "ecosystem:cordova",
+    "cordova-ios"
+  ],
+  "author": "Vedant Sasane",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-org/cordova-plugin-ios-26-foundation-models/issues"
+  },
+  "homepage": "https://github.com/your-org/cordova-plugin-ios-26-foundation-models#readme",
+  "cordova": {
+    "id": "cordova-plugin-ios-26-foundation-models",
+    "platforms": [
+      "ios"
+    ]
+  },
+  "peerDependencies": {
+    "cordova": ">=10.0.0",
+    "cordova-ios": ">=7.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "cordova": ">=10.0.0"
+  },
+  "files": [
+    "src/",
+    "www/",
+    "plugin.xml",
+    "README.md",
+    "LICENSE",
+    "examples/"
+  ]
+}
